@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BikeKhata Pro — Distribution & Udhar Ledger</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #F4F6F5;
+      --bg-surface: #FFFFFF;
+      --brand-primary: #14532D;
+      --brand-dark: #0E3B20;
+      --brand-soft: #ECFDF3;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --line-subtle: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-app);
+      color: var(--ink-primary);
+      font-family: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+    }
+
+    .font-mono-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center items-stretch sm:py-3">
+  <!-- Mobile App Frame -->
+  <div id="app-shell" class="w-full max-w-[440px] min-h-screen sm:min-h-[840px] sm:rounded-[28px] bg-[#F4F6F5] sm:border sm:border-slate-200 sm:shadow-xl flex flex-col relative overflow-hidden">
+
+    <!-- Top Emerald Header -->
+    <header class="bg-[#14532D] text-white px-4 pt-4 pb-4 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand & Profile Trigger -->
+        <button type="button" onclick="openProfileModal()" class="flex items-center gap-2.5 text-left group min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+            <!-- Custom Ledger & Bike Route SVG Emblem -->
+            <svg class="w-5 h-5 text-emerald-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              <circle cx="12" cy="10" r="2" />
+              <path d="M9 14h6" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="header-agency-name" class="font-display font-bold text-[15px] tracking-tight truncate">Aamir Distribution</span>
+              <span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-white/15 text-emerald-100 shrink-0">Offline</span>
+            </div>
+            <p id="header-rider-sub" class="text-[11px] text-emerald-100/85 truncate">Aamir · Tap to edit details</p>
+          </div>
+        </button>
+
+        <!-- Jeb Cash Pill & About Button -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openJebCashModal()" class="bg-[#0E3B20] hover:bg-[#092815] border border-white/15 rounded-xl px-2.5 py-1.5 text-right transition">
+            <div class="text-[10px] text-emerald-200/85 leading-tight">
+              Jeb: <span id="header-opening-cash" class="font-mono-num font-semibold text-white">Rs. 0</span> +
+            </div>
+            <div id="header-pocket-cash" class="font-mono-num font-bold text-[12px] text-white leading-tight">
+              Rs. 0
+            </div>
+          </button>
+
+          <button type="button" onclick="openAboutModal()" aria-label="About BikeKhata" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-emerald-50 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Today's Quick Strip -->
+      <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-white/15 text-left">
+        <div class="bg-white/10 rounded-xl px-2.5 py-2">
+          <div class="text-[10px] text-emerald-100/80">Aaj Ki Sale</div>
+          <div id="strip-today-sale" class="font-mono-num font-bold text-[13px] text-white mt-0.5">Rs. 0</div>
+        </div>
+        <div class="bg-white/10 rounded-xl px-2.5 py-2">
+          <div class="text-[10px] text-emerald-100/80">Cash / Wasooli</div>
+          <div id="strip-today-cash" class="font-mono-num font-bold text-[13px] text-white mt-0.5">Rs. 0</div>
+        </div>
+        <div class="bg-white/10 rounded-xl px-2.5 py-2">
+          <div class="text-[10px] text-emerald-100/80">Kul Udhar Baqi</div>
+        <div id="strip-total-udhar" class="font-mono-num font-bold text-[13px] text-white mt-0.5">Rs. 0</div>
+      </div>
+    </div>
+  </header>
+
+    <!-- Main Scrollable Content Area -->
+    <main class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-4">
+
+      <!-- TAB 1: NEW BILL -->
+      <section id="tab-sale" class="space-y-3.5">
+        <!-- Shop Selector & Add Custom Item -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label for="bill-shop-select" class="text-xs font-semibold text-slate-700">Dukan Chunein (Shop)</label>
+            <button type="button" onclick="openAddShopModal()" class="text-xs font-semibold text-[#14532D] hover:underline">+ Nayi Dukan</button>
+          </div>
+          <select id="bill-shop-select" onchange="onBillShopChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:border-[#14532D] focus:bg-white">
+          </select>
+
+          <!-- Previous Shop Udhar Banner (shown dynamically if shop has pending udhar) -->
+          <div id="bill-prev-udhar-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-semibold text-amber-900">Pichla Udhar Baqi</div>
+              <div id="bill-prev-udhar-amount" class="font-mono-num font-bold text-sm text-amber-950">Rs. 0</div>
+            </div>
+            <label class="flex items-center gap-1.5 text-xs font-medium text-amber-950 cursor-pointer select-none">
+              <input id="bill-collect-prev-udhar" type="checkbox" onchange="updateCheckoutSummary()" class="w-4 h-4 rounded accent-[#14532D]" />
+              <span>Abhi vasool karein</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Search & Custom Item Button -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <input id="sale-search-input" type="text" oninput="renderSaleItemsGrid()" placeholder="Item search karein (toffee, papar, candy)..." class="w-full rounded-xl border border-slate-200 bg-white pl-3.5 pr-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#14532D]" />
+          </div>
+          <button type="button" onclick="openCustomItemModal()" class="shrink-0 rounded-xl bg-[#14532D] hover:bg-[#0E3B20] text-white text-xs font-semibold px-3.5 py-2.5 transition">
+            + Custom Item
+          </button>
+        </div>
+
+        <!-- Category Chips -->
+        <div id="sale-category-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        </div>
+
+        <!-- Tap-to-Add Items Grid -->
+        <div id="sale-items-grid" class="grid grid-cols-2 gap-2.5">
+        </div>
+      </section>
+
+      <!-- TAB 2: SHOPS & UDHAR WALAY -->
+      <section id="tab-shops" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+            <button id="filter-shops-all" type="button" onclick="setShopFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#14532D] text-white transition">
+              Sab Dukanein
+            </button>
+            <button id="filter-shops-udhar" type="button" onclick="setShopFilter('udhar')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+              Udhar Walay
+            </button>
+          </div>
+          <button type="button" onclick="openAddShopModal()" class="rounded-xl bg-[#14532D] text-white text-xs font-semibold px-3 py-2">
+            + Dukan
+          </button>
+        </div>
+
+        <!-- Udhar Summary Card (visible when Udhar Walay filter is active or always compact) -->
+        <div id="udhar-walay-summary" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-semibold text-amber-900">Udhar Lene Walon Ki Kul Raqam</div>
+            <div id="udhar-walay-count" class="text-[11px] text-amber-800 mt-0.5">0 dukanein</div>
+          </div>
+          <div id="udhar-walay-total" class="font-mono-num font-bold text-base text-amber-950">Rs. 0</div>
+        </div>
+
+        <div id="shops-list-container" class="space-y-2.5">
+        </div>
+      </section>
+
+      <!-- TAB 3: DAY-WISE HISTORY -->
+      <section id="tab-history" class="hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display font-bold text-base text-slate-900">Din Ke Hisab Ki History</h2>
+          <div class="flex items-center gap-1.5">
+            <button id="history-filter-all" type="button" onclick="setHistoryFilter('all')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#14532D] text-white">
+              All Days
+            </button>
+            <button id="history-filter-udhar" type="button" onclick="setHistoryFilter('udhar')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">
+              Udhar Only
+            </button>
+          </div>
+        </div>
+
+        <div id="history-days-list" class="space-y-2.5">
+        </div>
+      </section>
+
+      <!-- TAB 4: CLOSING, KM, PETROL & EXPENSES -->
+      <section id="tab-closing" class="hidden space-y-3.5">
+        <!-- Jeb Cash & Daily Closing Summary -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">Sham Ki Closing & Jeb Cash</h2>
+              <p class="text-xs text-slate-500">Aaj ka mukammal cash aur kharcha hisab</p>
+            </div>
+            <button type="button" onclick="sendSelfClosingWhatsApp()" class="rounded-xl bg-[#14532D] hover:bg-[#0E3B20] text-white text-xs font-semibold px-3 py-2">
+              Apne WA Pe Bhejein
+            </button>
+          </div>
+
+          <!-- Opening Jeb Cash Editor -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">Subah Jeb Mein Cash (Opening)</span>
+              <span id="closing-opening-badge" class="font-mono-num text-xs font-bold text-[#14532D]">Rs. 0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="closing-jeb-input" type="number" min="0" placeholder="Cash likhein (e.g. 2000)" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono-num text-slate-900 focus:outline-none focus:border-[#14532D]" />
+              <button type="button" onclick="saveOpeningCashFromClosing()" class="rounded-xl bg-[#14532D] text-white text-xs font-semibold px-3.5 py-2.5">
+                Set Cash
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 pt-0.5">
+              <button type="button" onclick="addOpeningCashDelta(500)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono-num font-semibold text-slate-700 hover:bg-slate-100">+500</button>
+              <button type="button" onclick="addOpeningCashDelta(1000)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono-num font-semibold text-slate-700 hover:bg-slate-100">+1,000</button>
+              <button type="button" onclick="addOpeningCashDelta(2000)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono-num font-semibold text-slate-700 hover:bg-slate-100">+2,000</button>
+              <button type="button" onclick="setOpeningCashDirect(0)" class="ml-auto px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-500 hover:text-rose-600">Reset 0</button>
+            </div>
+          </div>
+
+          <!-- Closing Breakdown Lines -->
+          <div class="space-y-2 text-xs pt-1">
+            <div class="flex justify-between text-slate-600">
+              <span>Subah Jeb Cash</span>
+              <span id="sum-opening-cash" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Aaj Ki Cash Sale</span>
+              <span id="sum-cash-sale" class="font-mono-num font-semibold text-emerald-700">+ Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Aaj Ki Udhar Wasooli</span>
+              <span id="sum-recovery" class="font-mono-num font-semibold text-emerald-700">+ Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Petrol + Chotay Kharchay</span>
+              <span id="sum-expenses" class="font-mono-num font-semibold text-rose-700">- Rs. 0</span>
+            </div>
+            <div class="border-t border-slate-200 pt-2.5 flex justify-between items-center">
+              <span class="font-display font-bold text-sm text-slate-900">Jeb Mein Total Cash</span>
+              <span id="sum-pocket-cash" class="font-mono-num font-bold text-base text-[#14532D]">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bike KM & Petrol Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-slate-900">Bike Meter & Petrol Hisab</h3>
+            <span id="bike-km-run-badge" class="font-mono-num text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-[#14532D]">0 KM aaj</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Subah Meter (KM)</label>
+              <input id="bike-start-km" type="number" min="0" oninput="saveBikeAndPetrol()" placeholder="e.g. 14200" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Sham Meter (KM)</label>
+              <input id="bike-end-km" type="number" min="0" oninput="saveBikeAndPetrol()" placeholder="e.g. 14255" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Petrol Kharcha (Rs.)</label>
+              <input id="bike-petrol-rs" type="number" min="0" oninput="saveBikeAndPetrol()" placeholder="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-600 mb-1">Petrol Liters (Optional)</label>
+              <input id="bike-petrol-liters" type="number" step="0.1" min="0" oninput="saveBikeAndPetrol()" placeholder="0.0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+            </div>
+          </div>
+
+          <div id="bike-avg-readout" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-700 flex justify-between">
+            <span>Cost per KM: <strong id="cost-per-km" class="font-mono-num">Rs. 0.0</strong></span>
+            <span>Bike Avg: <strong id="km-per-liter" class="font-mono-num">-- KM/L</strong></span>
+          </div>
+        </div>
+
+        <!-- Chotay Motay Kharchay (Chai, Puncture, Pani, etc.) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-slate-900">Chotay Motay Kharchay</h3>
+            <span id="misc-expense-total" class="font-mono-num text-xs font-bold text-rose-700">Rs. 0</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input id="misc-exp-title" type="text" placeholder="Chai, puncture, pani..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-[#14532D]" />
+            <input id="misc-exp-amount" type="number" min="1" placeholder="Rs." class="w-24 rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-mono-num text-slate-900 focus:outline-none focus:border-[#14532D]" />
+            <button type="button" onclick="addMiscExpense()" class="rounded-xl bg-slate-900 text-white text-xs font-semibold px-3 py-2">
+              Add
+            </button>
+          </div>
+
+          <div id="misc-expense-list" class="space-y-1.5">
+          </div>
+        </div>
+
+        <!-- Profile & Offline Backup Actions -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700">Meri Details & WhatsApp</span>
+            <button type="button" onclick="openProfileModal()" class="text-xs font-semibold text-[#14532D] hover:underline">Edit Profile</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="exportBackupJSON()" class="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 py-2 text-xs font-semibold text-slate-800">
+              Backup JSON
+            </button>
+            <button type="button" onclick="openAboutModal()" class="rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 py-2 text-xs font-semibold text-slate-800">
+              About & Gift
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROFIT & LOSS (DAY / WEEK / MONTH / YEAR / DATE PICKER) -->
+      <section id="tab-pnl" class="hidden space-y-3.5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">Profit & Loss Hisab</h2>
+              <p id="pnl-range-label" class="text-xs text-slate-500">Aaj ka mukammal hisab</p>
+            </div>
+            <button type="button" onclick="sendPnlWhatsAppReport()" class="rounded-xl bg-[#14532D] hover:bg-[#0E3B20] text-white text-xs font-semibold px-3 py-2">
+              WA Report
+            </button>
+          </div>
+
+          <!-- Period Selector Chips -->
+          <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-xl">
+            <button id="pnl-mode-day" type="button" onclick="setPnlPeriod('day')" class="py-1.5 rounded-lg text-[11px] font-semibold bg-[#14532D] text-white transition">Day</button>
+            <button id="pnl-mode-week" type="button" onclick="setPnlPeriod('week')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white/70 transition">Week</button>
+            <button id="pnl-mode-month" type="button" onclick="setPnlPeriod('month')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white/70 transition">Month</button>
+            <button id="pnl-mode-year" type="button" onclick="setPnlPeriod('year')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white/70 transition">Year</button>
+            <button id="pnl-mode-date" type="button" onclick="setPnlPeriod('date')" class="py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white/70 transition">Date</button>
+          </div>
+
+          <!-- Custom Date Picker Row (shown when Date mode is active) -->
+          <div id="pnl-date-picker-row" class="hidden pt-0.5">
+            <label for="pnl-custom-date" class="block text-[11px] font-medium text-slate-600 mb-1">Tareekh Chunein</label>
+            <input id="pnl-custom-date" type="date" onchange="renderPnlTab()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono-num text-slate-900 focus:outline-none focus:border-[#14532D]" />
+          </div>
+        </div>
+
+        <!-- Net Profit / Loss Summary Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <div class="text-xs font-medium text-slate-500">Net Profit / Loss (Sale - Kharchay)</div>
+              <div id="pnl-net-amount" class="font-mono-num font-bold text-xl text-slate-900 mt-0.5">Rs. 0</div>
+            </div>
+            <span id="pnl-status-badge" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Break-even</span>
+          </div>
+
+          <!-- All Activities Breakdown -->
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between text-slate-600">
+              <span>Total Sale (Cash + Udhar)</span>
+              <span id="pnl-total-sale" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Cash Sale</span>
+              <span id="pnl-cash-sale" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Udhar Diya Gaya</span>
+              <span id="pnl-udhar-created" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Udhar Wasooli</span>
+              <span id="pnl-recovery" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Petrol Kharcha</span>
+              <span id="pnl-petrol" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Chotay Motay Kharchay (Misc)</span>
+              <span id="pnl-misc" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Total Expenses (Petrol + Misc)</span>
+              <span id="pnl-total-expense" class="font-mono-num font-semibold text-slate-900">Rs. 0</span>
+            </div>
+            <div class="flex justify-between text-slate-600 pt-1 border-t border-slate-100">
+              <span>Total Bike Run</span>
+              <span id="pnl-total-km" class="font-mono-num font-semibold text-slate-900">0 KM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day-wise Activities Inside Selected Period (Tap Day for Report) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-sm text-slate-900">Din War Activities (Tap Day For Report)</h3>
+            <span id="pnl-days-count" class="text-[11px] text-slate-500">0 days</span>
+          </div>
+          <div id="pnl-day-breakdown-list" class="space-y-2">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Light Checkout Bar (shown when items are in cart) -->
+    <div id="floating-checkout-bar" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-3 z-30">
+      <div class="bg-white rounded-2xl border border-slate-300 shadow-lg p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-500">
+              <span id="checkout-item-count" class="font-semibold text-slate-800">0 items</span> · Bill Total
+            </div>
+            <div id="checkout-bill-total" class="font-mono-num font-bold text-base text-slate-900">Rs. 0</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="clearCart()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Cash Received Input & Udhar Preview -->
+        <div class="grid grid-cols-2 gap-2 items-center">
+          <div>
+            <label class="block text-[10px] font-medium text-slate-500 mb-0.5">Cash Mila (Rs.)</label>
+            <input id="bill-cash-input" type="number" min="0" oninput="updateCheckoutSummary()" placeholder="0" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm font-mono-num font-semibold text-slate-900 focus:outline-none focus:border-[#14532D]" />
+          </div>
+          <div class="bg-slate-50 rounded-xl px-2.5 py-1.5 border border-slate-200">
+            <div class="text-[10px] text-slate-500">Is Bill Ka Udhar</div>
+            <div id="checkout-new-udhar" class="font-mono-num font-bold text-sm text-amber-800">Rs. 0</div>
+          </div>
+        </div>
+
+        <!-- Separate Save Bill & Send WhatsApp Buttons -->
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <button type="button" onclick="saveBill(false)" class="rounded-xl bg-[#14532D] hover:bg-[#0E3B20] text-white text-xs font-bold py-2.5 transition">
+            Save Bill
+          </button>
+          <button type="button" onclick="saveBill(true)" class="rounded-xl bg-white hover:bg-slate-50 border border-[#14532D] text-[#14532D] text-xs font-bold py-2.5 transition">
+            Send WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 z-20">
+      <button id="nav-sale" type="button" onclick="switchTab('sale')" class="flex flex-col items-center py-1.5 rounded-xl text-[#14532D] bg-emerald-50/80 font-semibold transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <path d="M12 18v-6" />
+          <path d="M9 15h6" />
+        </svg>
+        <span class="text-[10px] mt-0.5">New Bill</span>
+      </button>
+
+      <button id="nav-shops" type="button" onclick="switchTab('shops')" class="flex flex-col items-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span class="text-[10px] mt-0.5">Shops</span>
+      </button>
+
+      <button id="nav-history" type="button" onclick="switchTab('history')" class="flex flex-col items-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span class="text-[10px] mt-0.5">History</span>
+      </button>
+
+      <button id="nav-pnl" type="button" onclick="switchTab('pnl')" class="flex flex-col items-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+        <span class="text-[10px] mt-0.5">P&amp;L</span>
+      </button>
+
+      <button id="nav-closing" type="button" onclick="switchTab('closing')" class="flex flex-col items-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+        <span class="text-[10px] mt-0.5">Closing</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg z-50">
+    </div>
+
+    <!-- MODAL: Add Custom Item -->
+    <div id="modal-custom-item" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] rounded-2xl p-4 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-slate-900">Custom Item Bill Mein Dalein</h3>
+          <button type="button" onclick="closeModal('modal-custom-item')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+        </div>
+        <input id="custom-item-name" type="text" placeholder="Item ka naam (e.g. Choco Pie Box)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14532D]" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-600 mb-1">Rate (Rs.)</label>
+            <input id="custom-item-rate" type="number" min="1" placeholder="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-600 mb-1">Quantity</label>
+            <input id="custom-item-qty" type="number" min="1" value="1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+          <input id="custom-item-save-catalog" type="checkbox" checked class="w-4 h-4 rounded accent-[#14532D]" />
+          <span>Aage ke liye items list mein bhi save karein</span>
+        </label>
+        <button type="button" onclick="addCustomItemToCart()" class="w-full rounded-xl bg-[#14532D] text-white text-sm font-bold py-2.5">
+          Bill Mein Add Karein
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: Add Shop -->
+    <div id="modal-add-shop" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] rounded-2xl p-4 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-slate-900">Nayi Dukan Add Karein</h3>
+          <button type="button" onclick="closeModal('modal-add-shop')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+        </div>
+        <input id="new-shop-name" type="text" placeholder="Dukan ka naam (e.g. Madina General Store)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14532D]" />
+        <input id="new-shop-area" type="text" placeholder="Ilaka / Street (e.g. Gulberg Block 12)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14532D]" />
+        <input id="new-shop-phone" type="text" placeholder="Shopkeeper WhatsApp (e.g. 03001234567)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+        <input id="new-shop-udhar" type="number" min="0" placeholder="Purana Udhar (agar koi ho, warna 0)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+        <button type="button" onclick="saveNewShop()" class="w-full rounded-xl bg-[#14532D] text-white text-sm font-bold py-2.5">
+          Dukan Save Karein
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: Udhar Wasooli (Recovery) -->
+    <div id="modal-wasooli" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] rounded-2xl p-4 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 id="wasooli-shop-title" class="font-display font-bold text-base text-slate-900">Udhar Wasooli</h3>
+          <button type="button" onclick="closeModal('modal-wasooli')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+        </div>
+        <p id="wasooli-current-balance" class="text-xs text-slate-600">Baqi udhar: Rs. 0</p>
+        <input id="wasooli-amount-input" type="number" min="1" placeholder="Wasool shuda cash (Rs.)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+        <button type="button" onclick="confirmWasooli()" class="w-full rounded-xl bg-[#14532D] text-white text-sm font-bold py-2.5">
+          Wasooli Save Karein
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: Shop Item & Udhar Record Sheet -->
+    <div id="modal-shop-record" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] max-h-[82vh] rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div>
+            <h3 id="shop-record-title" class="font-display font-bold text-base text-slate-900">Dukan Record</h3>
+            <p id="shop-record-sub" class="text-xs text-slate-500"></p>
+          </div>
+          <button type="button" onclick="closeModal('modal-shop-record')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        </div>
+        <div id="shop-record-body" class="overflow-y-auto space-y-2 text-xs flex-1">
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button id="shop-record-wa-btn" type="button" class="rounded-xl bg-[#14532D] text-white text-xs font-bold py-2.5">
+            Send WhatsApp Report
+          </button>
+          <button type="button" onclick="closeModal('modal-shop-record')" class="rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold py-2.5">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Day Hisab & Shop Sold Items Drill-Down -->
+    <div id="modal-day-detail" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] max-h-[84vh] rounded-2xl p-4 flex flex-col gap-3 shadow-xl">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <button id="day-detail-back-btn" type="button" onclick="backToDayShopsList()" class="hidden px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold shrink-0">
+              &larr; Shops
+            </button>
+            <div class="min-w-0">
+              <h3 id="day-detail-title" class="font-display font-bold text-base text-slate-900 truncate">16 Dec 2026</h3>
+              <p id="day-detail-sub" class="text-xs text-slate-500 truncate">Mukammal din ka hisab</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal('modal-day-detail')" class="text-slate-400 hover:text-slate-700 text-xl leading-none shrink-0">&times;</button>
+        </div>
+        <div id="day-detail-body" class="overflow-y-auto space-y-3 text-xs flex-1">
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: Jeb Cash Quick Update -->
+    <div id="modal-jeb-cash" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] rounded-2xl p-4 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-slate-900">Jeb Mein Cash (Opening)</h3>
+          <button type="button" onclick="closeModal('modal-jeb-cash')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-slate-500">Subah nikalte waqt jeb mein jo cash hai wo set karein ya add karein.</p>
+        <input id="modal-jeb-input" type="number" min="0" placeholder="Opening Cash (Rs.)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="saveOpeningCashFromModal()" class="rounded-xl bg-[#14532D] text-white text-xs font-bold py-2.5">
+            Save Opening Cash
+          </button>
+          <button type="button" onclick="closeModal('modal-jeb-cash')" class="rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold py-2.5">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: My Profile Details -->
+    <div id="modal-profile" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] rounded-2xl p-4 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-base text-slate-900">Apni Details (Self WhatsApp)</h3>
+          <button type="button" onclick="closeModal('modal-profile')" class="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
+        </div>
+        <input id="profile-rider-name" type="text" placeholder="Aapka naam (e.g. Aamir)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14532D]" />
+        <input id="profile-agency-name" type="text" placeholder="Agency / Business Name" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:border-[#14532D]" />
+        <input id="profile-wa-phone" type="text" placeholder="Apna WhatsApp Number (e.g. 03001234567)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-mono-num focus:outline-none focus:border-[#14532D]" />
+        <button type="button" onclick="saveProfileDetails()" class="w-full rounded-xl bg-[#14532D] text-white text-sm font-bold py-2.5">
+          Details Save Karein
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: About & Special Gift -->
+    <div id="modal-about" class="hidden fixed inset-0 bg-slate-900/50 z-40 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[410px] rounded-2xl p-5 space-y-3 shadow-xl text-center">
+        <div class="w-12 h-12 rounded-2xl bg-[#ECFDF3] border border-emerald-200 text-[#14532D] mx-auto flex items-center justify-center font-display font-extrabold text-lg">
+          BK
+        </div>
+        <h3 class="font-display font-bold text-lg text-slate-900">BikeKhata Pro</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Offline distribution billing, udhar khata, bike KM/petrol aur daily closing ledger app.
+        </p>
+        <div class="rounded-2xl bg-[#F4F6F5] border border-slate-200 p-3.5 space-y-1">
+          <div class="text-xs font-bold text-[#14532D]">Developed by Hamza</div>
+          <div class="text-xs font-medium text-slate-700">A Special Gift from Hamza to Aamir</div>
+          <div class="text-[11px] text-slate-500 pt-0.5">Allah aapke karobar mein khoob barkat ata farmaye.</div>
+        </div>
+        <button type="button" onclick="closeModal('modal-about')" class="w-full rounded-xl bg-[#14532D] text-white text-xs font-bold py-2.5">
+          Close
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'bikekhata_v6_aamir';
+
+    // Helper: Format YYYY-MM-DD in local time
+    function formatDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // Helper: Format English date like "16 Dec 2026"
+    function formatEnglishDate(isoDate) {
+      const parts = isoDate.split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dt.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    function getTodayISO() {
+      return formatDateISO(new Date());
+    }
+
+    function getYesterdayISO() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return formatDateISO(d);
+    }
+
+    function getTwoDaysAgoISO() {
+      const d = new Date();
+      d.setDate(d.getDate() - 2);
+      return formatDateISO(d);
+    }
+
+    function formatPKR(num) {
+      const n = Number(num) || 0;
+      return `Rs. ${Math.round(n).toLocaleString('en-US')}`;
+    }
+
+    function normalizeWhatsAppPhone(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.startsWith('0') && digits.length === 11) {
+        digits = '92' + digits.slice(1);
+      } else if (digits.length === 10 && digits.startsWith('3')) {
+        digits = '92' + digits;
+      }
+      return digits;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // Initial Offline Seed Data (Today starts clean at Rs. 0; recent days show sample records)
+    const INITIAL_DATA = (() => {
+      const today = getTodayISO();
+      const yesterday = getYesterdayISO();
+      const twoDaysAgo = getTwoDaysAgoISO();
+
+      return {
+        profile: {
+          riderName: 'Aamir',
+          agencyName: 'Aamir Distribution',
+          selfPhone: ''
+        },
+        items: [
+          { id: 'itm-1', name: 'Mango Toffee Box', category: 'Toffees', rate: 250 },
+          { id: 'itm-2', name: 'Eclairs Jar', category: 'Candies', rate: 380 },
+          { id: 'itm-3', name: 'Kurkure Papar Pack', category: 'Papar', rate: 180 },
+          { id: 'itm-4', name: 'Ring Chips Bag', category: 'Papar', rate: 220 },
+          { id: 'itm-5', name: 'Kacha Aam Candy', category: 'Candies', rate: 160 },
+          { id: 'itm-6', name: 'Bubble Gum Jar', category: 'Toffees', rate: 300 }
+        ],
+        shops: [
+          { id: 'shp-1', name: 'Bismillah Kiryana', area: 'Gulberg Block 10', phone: '', udhar: 850 },
+          { id: 'shp-2', name: 'Al-Madina Store', area: 'Naseerabad Main Rd', phone: '', udhar: 0 },
+          { id: 'shp-3', name: 'Tariq Confectionery', area: 'Karimabad Chowk', phone: '', udhar: 420 }
+        ],
+        // Today starts clean at 0 opening cash and 0 bills
+        dailyMeta: {
+          [today]: {
+            openingCash: 0,
+            startKm: 0,
+            endKm: 0,
+            petrolRs: 0,
+            petrolLiters: 0,
+            miscExpenses: []
+          },
+          [yesterday]: {
+            openingCash: 1500,
+            startKm: 14120,
+            endKm: 14176,
+            petrolRs: 450,
+            petrolLiters: 1.7,
+            miscExpenses: [{ id: 'exp-y1', title: 'Chai & Pani', amount: 120 }]
+          },
+          [twoDaysAgo]: {
+            openingCash: 1000,
+            startKm: 14060,
+            endKm: 14120,
+            petrolRs: 500,
+            petrolLiters: 1.9,
+            miscExpenses: [{ id: 'exp-d1', title: 'Puncture', amount: 150 }]
+          }
+        },
+        bills: [
+          {
+            id: 'bill-y1',
+            date: yesterday,
+            time: '11:20 AM',
+            shopId: 'shp-1',
+            shopName: 'Bismillah Kiryana',
+            items: [
+              { id: 'itm-1', name: 'Mango Toffee Box', qty: 4, rate: 250, total: 1000 },
+              { id: 'itm-3', name: 'Kurkure Papar Pack', qty: 2, rate: 180, total: 360 }
+            ],
+            totalAmount: 1360,
+            cashReceived: 900,
+            udharAdded: 460,
+            prevUdharCollected: 0
+          },
+          {
+            id: 'bill-y2',
+            date: yesterday,
+            time: '03:15 PM',
+            shopId: 'shp-2',
+            shopName: 'Al-Madina Store',
+            items: [
+              { id: 'itm-2', name: 'Eclairs Jar', qty: 2, rate: 380, total: 760 }
+            ],
+            totalAmount: 760,
+            cashReceived: 760,
+            udharAdded: 0,
+            prevUdharCollected: 0
+          },
+          {
+            id: 'bill-d1',
+            date: twoDaysAgo,
+            time: '01:05 PM',
+            shopId: 'shp-3',
+            shopName: 'Tariq Confectionery',
+            items: [
+              { id: 'itm-5', name: 'Kacha Aam Candy', qty: 3, rate: 160, total: 480 }
+            ],
+            totalAmount: 480,
+            cashReceived: 60,
+            udharAdded: 420,
+            prevUdharCollected: 0
+          }
+        ],
+        udharLogs: [
+          {
+            id: 'ul-y1',
+            date: yesterday,
+            time: '11:20 AM',
+            shopId: 'shp-1',
+            shopName: 'Bismillah Kiryana',
+            type: 'udhar',
+            amount: 460,
+            note: 'Bill udhar'
+          },
+          {
+            id: 'ul-d1',
+            date: twoDaysAgo,
+            time: '01:05 PM',
+            shopId: 'shp-3',
+            shopName: 'Tariq Confectionery',
+            type: 'udhar',
+            amount: 420,
+            note: 'Bill udhar'
+          }
+        ]
+      };
+    })();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(INITIAL_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          profile: { ...INITIAL_DATA.profile, ...(parsed.profile || {}) },
+          items: Array.isArray(parsed.items) && parsed.items.length ? parsed.items : INITIAL_DATA.items,
+          shops: Array.isArray(parsed.shops) ? parsed.shops : INITIAL_DATA.shops,
+          dailyMeta: parsed.dailyMeta && typeof parsed.dailyMeta === 'object' ? parsed.dailyMeta : INITIAL_DATA.dailyMeta,
+          bills: Array.isArray(parsed.bills) ? parsed.bills : INITIAL_DATA.bills,
+          udharLogs: Array.isArray(parsed.udharLogs) ? parsed.udharLogs : INITIAL_DATA.udharLogs
+        };
+      } catch (err) {
+        console.error('Failed to load state:', err);
+        return JSON.parse(JSON.stringify(INITIAL_DATA));
+      }
+    }
+
+    let state = loadState();
+    let cart = {};
+    let activeCategory = 'All';
+    let shopFilterMode = 'all';
+    let historyFilterMode = 'all';
+    let activeWasooliShopId = null;
+    let activeDayDetailDate = null;
+    let activeDayShopsCache = [];
+    let pnlPeriodMode = 'day';
+    let lastPnlReportCache = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+        showToast('Storage error: data save nahi ho saka');
+      }
+    }
+
+    function ensureDayMeta(dateStr) {
+      if (!state.dailyMeta[dateStr]) {
+        state.dailyMeta[dateStr] = {
+          openingCash: 0,
+          startKm: 0,
+          endKm: 0,
+          petrolRs: 0,
+          petrolLiters: 0,
+          miscExpenses: []
+        };
+      }
+      if (!Array.isArray(state.dailyMeta[dateStr].miscExpenses)) {
+        state.dailyMeta[dateStr].miscExpenses = [];
+      }
+      return state.dailyMeta[dateStr];
+    }
+
+    // Compute full financial summary for any given YYYY-MM-DD date
+    function getDaySummary(dateStr) {
+      const meta = ensureDayMeta(dateStr);
+      const dayBills = state.bills.filter(b => b.date === dateStr);
+      const dayUdharLogs = state.udharLogs.filter(u => u.date === dateStr);
+
+      let totalSale = 0;
+      let cashSale = 0;
+      let udharCreated = 0;
+      let recoveryCollected = 0;
+
+      dayBills.forEach(bill => {
+        totalSale += Number(bill.totalAmount) || 0;
+        cashSale += Number(bill.cashReceived) || 0;
+        udharCreated += Number(bill.udharAdded) || 0;
+        recoveryCollected += Number(bill.prevUdharCollected) || 0;
+      });
+
+      dayUdharLogs.forEach(log => {
+        if (log.type === 'recovery') {
+          recoveryCollected += Number(log.amount) || 0;
+        }
+      });
+
+      const miscTotal = (meta.miscExpenses || []).reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+      const petrolRs = Number(meta.petrolRs) || 0;
+      const totalExpenses = petrolRs + miscTotal;
+      const openingCash = Number(meta.openingCash) || 0;
+      const pocketCash = openingCash + cashSale + recoveryCollected - totalExpenses;
+
+      const startKm = Number(meta.startKm) || 0;
+      const endKm = Number(meta.endKm) || 0;
+      const kmRun = endKm > startKm ? endKm - startKm : 0;
+      const petrolLiters = Number(meta.petrolLiters) || 0;
+
+      return {
+        date: dateStr,
+        openingCash,
+        totalSale,
+        cashSale,
+        udharCreated,
+        recoveryCollected,
+        petrolRs,
+        petrolLiters,
+        miscTotal,
+        totalExpenses,
+        pocketCash,
+        startKm,
+        endKm,
+        kmRun,
+        bills: dayBills,
+        udharLogs: dayUdharLogs
+      };
+    }
+
+    function getTotalPendingUdhar() {
+      return state.shops.reduce((sum, s) => sum + Math.max(0, Number(s.udhar) || 0), 0);
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      const tabs = ['sale', 'shops', 'history', 'pnl', 'closing'];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tabName);
+        if (nav) {
+          if (t === tabName) {
+            nav.classList.add('text-[#14532D]', 'bg-emerald-50/80', 'font-semibold');
+            nav.classList.remove('text-slate-500', 'font-medium');
+          } else {
+            nav.classList.remove('text-[#14532D]', 'bg-emerald-50/80', 'font-semibold');
+            nav.classList.add('text-slate-500', 'font-medium');
+          }
+        }
+      });
+
+      updateCheckoutBarVisibility();
+      renderAll();
+    }
+
+    // Header & Top Strip Sync
+    function renderHeaderAndStrip() {
+      const today = getTodayISO();
+      const sum = getDaySummary(today);
+
+      document.getElementById('header-agency-name').textContent = state.profile.agencyName || 'Aamir Distribution';
+      const waNote = state.profile.selfPhone ? ` · WA: ${state.profile.selfPhone}` : ' · Tap to edit details';
+      document.getElementById('header-rider-sub').textContent = `${state.profile.riderName || 'Aamir'}${waNote}`;
+
+      document.getElementById('header-opening-cash').textContent = formatPKR(sum.openingCash);
+      document.getElementById('header-pocket-cash').textContent = formatPKR(sum.pocketCash);
+
+      document.getElementById('strip-today-sale').textContent = formatPKR(sum.totalSale);
+      document.getElementById('strip-today-cash').textContent = formatPKR(sum.cashSale + sum.recoveryCollected);
+      document.getElementById('strip-total-udhar').textContent = formatPKR(getTotalPendingUdhar());
+    }
+
+    // Shop Dropdown & Previous Udhar Banner on New Bill
+    function renderShopDropdown() {
+      const sel = document.getElementById('bill-shop-select');
+      if (!sel) return;
+      const prevSelected = sel.value;
+
+      sel.innerHTML = state.shops.map(s => {
+        const uText = s.udhar > 0 ? ` (Udhar: ${formatPKR(s.udhar)})` : '';
+        return `<option value="${s.id}">${s.name} — ${s.area}${uText}</option>`;
+      }).join('');
+
+      if (prevSelected && state.shops.some(s => s.id === prevSelected)) {
+        sel.value = prevSelected;
+      }
+      onBillShopChange();
+    }
+
+    function onBillShopChange() {
+      const sel = document.getElementById('bill-shop-select');
+      const box = document.getElementById('bill-prev-udhar-box');
+      const amtEl = document.getElementById('bill-prev-udhar-amount');
+      const chk = document.getElementById('bill-collect-prev-udhar');
+      if (!sel || !box || !amtEl || !chk) return;
+
+      const shop = state.shops.find(s => s.id === sel.value);
+      const pending = shop ? Math.max(0, Number(shop.udhar) || 0) : 0;
+
+      if (pending > 0) {
+        amtEl.textContent = formatPKR(pending);
+        box.classList.remove('hidden');
+      } else {
+        chk.checked = false;
+        box.classList.add('hidden');
+      }
+      updateCheckoutSummary();
+    }
+
+    // Tap-to-Add Billing Grid
+    function setItemCategory(cat) {
+      activeCategory = cat;
+      renderCategoryChips();
+      renderSaleItemsGrid();
+    }
+
+    function renderCategoryChips() {
+      const container = document.getElementById('sale-category-chips');
+      if (!container) return;
+      const cats = ['All', ...Array.from(new Set(state.items.map(i => i.category || 'General')))];
+      container.innerHTML = cats.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="setItemCategory('${cat.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active ? 'bg-[#14532D] text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function renderSaleItemsGrid() {
+      const grid = document.getElementById('sale-items-grid');
+      if (!grid) return;
+      const q = (document.getElementById('sale-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = state.items.filter(item => {
+        const matchCat = activeCategory === 'All' || (item.category || 'General') === activeCategory;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || (item.category || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-2 bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">Koi item nahi mila. "+ Custom Item" se naya item dalein.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id]?.qty || 0;
+        return `
+          <div class="bg-white rounded-2xl border ${qty > 0 ? 'border-[#14532D] ring-1 ring-[#14532D]/20' : 'border-slate-200'} p-3 flex flex-col justify-between gap-2.5">
+            <div onclick="changeItemQty('${item.id}', 1)" class="cursor-pointer">
+              <div class="text-[10px] font-medium text-slate-400 uppercase tracking-wide">${item.category || 'Item'}</div>
+              <div class="font-display font-bold text-sm text-slate-900 leading-snug mt-0.5">${item.name}</div>
+              <div class="font-mono-num text-xs font-semibold text-[#14532D] mt-1">${formatPKR(item.rate)}</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+              <button type="button" onclick="changeItemQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center">-</button>
+              <span class="font-mono-num font-bold text-sm text-slate-900">${qty}</span>
+              <button type="button" onclick="changeItemQty('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-[#14532D] hover:bg-[#0E3B20] text-white font-bold text-sm flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function changeItemQty(itemId, delta) {
+      const catalogItem = state.items.find(i => i.id === itemId);
+      if (!catalogItem && !cart[itemId]) return;
+
+      const currentQty = cart[itemId]?.qty || 0;
+      const nextQty = Math.max(0, currentQty + delta);
+
+      if (nextQty === 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = {
+          id: catalogItem ? catalogItem.id : cart[itemId].id,
+          name: catalogItem ? catalogItem.name : cart[itemId].name,
+          rate: catalogItem ? Number(catalogItem.rate) : Number(cart[itemId].rate),
+          qty: nextQty
+        };
+      }
+
+      renderSaleItemsGrid();
+      updateCheckoutBarVisibility();
+      updateCheckoutSummary();
+    }
+
+    function clearCart() {
+      cart = {};
+      const cashInp = document.getElementById('bill-cash-input');
+      if (cashInp) cashInp.value = '';
+      const chk = document.getElementById('bill-collect-prev-udhar');
+      if (chk) chk.checked = false;
+      renderSaleItemsGrid();
+      updateCheckoutBarVisibility();
+      updateCheckoutSummary();
+    }
+
+    function getCartTotals() {
+      const list = Object.values(cart);
+      const count = list.reduce((s, x) => s + x.qty, 0);
+      const itemsTotal = list.reduce((s, x) => s + x.qty * x.rate, 0);
+      return { list, count, itemsTotal };
+    }
+
+    function updateCheckoutBarVisibility() {
+      const bar = document.getElementById('floating-checkout-bar');
+      const saleTabActive = !document.getElementById('tab-sale')?.classList.contains('hidden');
+      const { count } = getCartTotals();
+      if (!bar) return;
+      if (saleTabActive && count > 0) {
+        bar.classList.remove('hidden');
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function updateCheckoutSummary() {
+      const { count, itemsTotal } = getCartTotals();
+      const shopId = document.getElementById('bill-shop-select')?.value;
+      const shop = state.shops.find(s => s.id === shopId);
+      const prevUdhar = shop ? Math.max(0, Number(shop.udhar) || 0) : 0;
+      const collectPrev = Boolean(document.getElementById('bill-collect-prev-udhar')?.checked) && prevUdhar > 0;
+
+      const grandTotal = itemsTotal + (collectPrev ? prevUdhar : 0);
+      const cashRaw = document.getElementById('bill-cash-input')?.value;
+      const cashReceived = cashRaw === '' ? grandTotal : Math.max(0, Number(cashRaw) || 0);
+      const newUdhar = Math.max(0, grandTotal - cashReceived);
+
+      document.getElementById('checkout-item-count').textContent = `${count} qty`;
+      document.getElementById('checkout-bill-total').textContent = formatPKR(grandTotal);
+      document.getElementById('checkout-new-udhar').textContent = formatPKR(newUdhar);
+    }
+
+    // Custom Item Modal Handler
+    function openCustomItemModal() {
+      document.getElementById('custom-item-name').value = '';
+      document.getElementById('custom-item-rate').value = '';
+      document.getElementById('custom-item-qty').value = '1';
+      openModal('modal-custom-item');
+    }
+
+    function addCustomItemToCart() {
+      const name = document.getElementById('custom-item-name').value.trim();
+      const rate = Number(document.getElementById('custom-item-rate').value) || 0;
+      const qty = Math.max(1, Number(document.getElementById('custom-item-qty').value) || 1);
+      const saveCatalog = document.getElementById('custom-item-save-catalog').checked;
+
+      if (!name || rate <= 0) {
+        showToast('Item ka naam aur rate sahi likhein');
+        return;
+      }
+
+      const id = 'itm-' + Date.now();
+      if (saveCatalog) {
+        state.items.unshift({ id, name, category: 'Custom', rate });
+        saveState();
+        renderCategoryChips();
+      }
+
+      cart[id] = { id, name, rate, qty };
+      closeModal('modal-custom-item');
+      renderSaleItemsGrid();
+      updateCheckoutBarVisibility();
+      updateCheckoutSummary();
+      showToast(`${name} bill mein add ho gaya`);
+    }
+
+    // Save Bill & Optional WhatsApp Receipt
+    function saveBill(andSendWhatsApp) {
+      const { list, itemsTotal } = getCartTotals();
+      if (!list.length) {
+        showToast('Pehle koi item select karein');
+        return;
+      }
+
+      const shopId = document.getElementById('bill-shop-select')?.value;
+      const shop = state.shops.find(s => s.id === shopId);
+      if (!shop) {
+        showToast('Dukan chunein');
+        return;
+      }
+
+      const today = getTodayISO();
+      ensureDayMeta(today);
+
+      const prevUdharBefore = Math.max(0, Number(shop.udhar) || 0);
+      const collectPrev = Boolean(document.getElementById('bill-collect-prev-udhar')?.checked) && prevUdharBefore > 0;
+      const grandTotal = itemsTotal + (collectPrev ? prevUdharBefore : 0);
+
+      const cashRaw = document.getElementById('bill-cash-input')?.value;
+      const cashReceived = cashRaw === '' ? grandTotal : Math.max(0, Number(cashRaw) || 0);
+
+      // Calculate how much previous udhar was collected vs current bill udhar
+      let collectedPrevAmount = 0;
+      let currentBillCash = cashReceived;
+      if (collectPrev) {
+        collectedPrevAmount = Math.min(prevUdharBefore, cashReceived);
+        currentBillCash = Math.max(0, cashReceived - collectedPrevAmount);
+      }
+
+      const newBillUdhar = Math.max(0, itemsTotal - currentBillCash);
+      const updatedShopUdhar = Math.max(0, prevUdharBefore - collectedPrevAmount + newBillUdhar);
+      shop.udhar = updatedShopUdhar;
+
+      const timeStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      const billRecord = {
+        id: 'bill-' + Date.now(),
+        date: today,
+        time: timeStr,
+        shopId: shop.id,
+        shopName: shop.name,
+        items: list.map(i => ({ ...i, total: i.qty * i.rate })),
+        totalAmount: grandTotal,
+        itemsAmount: itemsTotal,
+        cashReceived,
+        udharAdded: newBillUdhar,
+        prevUdharCollected: collectedPrevAmount
+      };
+
+      state.bills.unshift(billRecord);
+
+      if (newBillUdhar > 0) {
+        state.udharLogs.unshift({
+          id: 'ul-' + Date.now(),
+          date: today,
+          time: timeStr,
+          shopId: shop.id,
+          shopName: shop.name,
+          type: 'udhar',
+          amount: newBillUdhar,
+          note: 'Bill udhar'
+        });
+      }
+
+      if (collectedPrevAmount > 0) {
+        state.udharLogs.unshift({
+          id: 'ul-rec-' + Date.now(),
+          date: today,
+          time: timeStr,
+          shopId: shop.id,
+          shopName: shop.name,
+          type: 'recovery',
+          amount: collectedPrevAmount,
+          note: 'Purana udhar wasool'
+        });
+      }
+
+      saveState();
+      clearCart();
+      renderAll();
+      showToast(`Bill save ho gaya (${formatPKR(grandTotal)})`);
+
+      if (andSendWhatsApp) {
+        sendShopBillWhatsApp(shop, billRecord, updatedShopUdhar);
+      }
+    }
+
+    function sendShopBillWhatsApp(shop, bill, finalUdhar) {
+      const lines = [
+        `*${state.profile.agencyName || 'BikeKhata'} — Bill Receipt*`,
+        `Date: ${formatEnglishDate(bill.date)} (${bill.time})`,
+        `Shop: *${shop.name}* (${shop.area})`,
+        `------------------------`,
+        ...bill.items.map(i => `• ${i.name} x ${i.qty} = ${formatPKR(i.total)}`),
+        `------------------------`,
+        `Bill Total: *${formatPKR(bill.totalAmount)}*`,
+        `Cash Mila: ${formatPKR(bill.cashReceived)}`,
+        `Kul Baqi Udhar: *${formatPKR(finalUdhar)}*`
+      ];
+      openWhatsAppWithText(shop.phone, lines.join('\n'));
+    }
+
+    function openWhatsAppWithText(rawPhone, text) {
+      const encoded = encodeURIComponent(text);
+      const phone = normalizeWhatsAppPhone(rawPhone);
+      const url = phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Shops & Udhar Walay Section
+    function setShopFilter(mode) {
+      shopFilterMode = mode;
+      const allBtn = document.getElementById('filter-shops-all');
+      const udharBtn = document.getElementById('filter-shops-udhar');
+      if (mode === 'all') {
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#14532D] text-white transition';
+        udharBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+      } else {
+        udharBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#14532D] text-white transition';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition';
+      }
+      renderShopsList();
+    }
+
+    function renderShopsList() {
+      const container = document.getElementById('shops-list-container');
+      const summaryBox = document.getElementById('udhar-walay-summary');
+      if (!container) return;
+
+      const udharShops = state.shops.filter(s => (Number(s.udhar) || 0) > 0);
+      const udharTotal = udharShops.reduce((acc, s) => acc + (Number(s.udhar) || 0), 0);
+
+      if (summaryBox) {
+        summaryBox.classList.toggle('hidden', shopFilterMode !== 'udhar');
+        document.getElementById('udhar-walay-count').textContent = `${udharShops.length} dukanein`;
+        document.getElementById('udhar-walay-total').textContent = formatPKR(udharTotal);
+      }
+
+      const list = shopFilterMode === 'udhar' ? udharShops : state.shops;
+      if (!list.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">Koi dukan nahi mili.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(shop => {
+        const u = Number(shop.udhar) || 0;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-display font-bold text-sm text-slate-900">${shop.name}</div>
+                <div class="text-xs text-slate-500">${shop.area || 'Area'}${shop.phone ? ` · ${shop.phone}` : ''}</div>
+              </div>
+              <div class="text-right">
+            <div class="text-[10px] text-slate-400">Baqi Udhar</div>
+            <div class="font-mono-num font-bold text-sm text-slate-900">${formatPKR(u)}</div>
+          </div>
+        </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="openShopRecordModal('${shop.id}')" class="flex-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 py-2 text-xs font-semibold text-slate-800">
+                Maal & Udhar
+              </button>
+              ${u > 0 ? `<button type="button" onclick="openWasooliModal('${shop.id}')" class="flex-1 rounded-xl bg-[#14532D] hover:bg-[#0E3B20] py-2 text-xs font-semibold text-white">Wasooli</button>` : ''}
+              <button type="button" onclick="sendShopDayItemsWhatsApp('${shop.id}', getTodayISO())" class="rounded-xl border border-[#14532D] text-[#14532D] hover:bg-emerald-50 px-3 py-2 text-xs font-semibold">
+                WA Report
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddShopModal() {
+      document.getElementById('new-shop-name').value = '';
+      document.getElementById('new-shop-area').value = '';
+      document.getElementById('new-shop-phone').value = '';
+      document.getElementById('new-shop-udhar').value = '';
+      openModal('modal-add-shop');
+    }
+
+    function saveNewShop() {
+      const name = document.getElementById('new-shop-name').value.trim();
+      const area = document.getElementById('new-shop-area').value.trim() || 'Local Market';
+      const phone = document.getElementById('new-shop-phone').value.trim();
+      const udhar = Math.max(0, Number(document.getElementById('new-shop-udhar').value) || 0);
+
+      if (!name) {
+        showToast('Dukan ka naam likhein');
+        return;
+      }
+
+      const newShop = {
+        id: 'shp-' + Date.now(),
+        name,
+        area,
+        phone,
+        udhar
+      };
+
+      state.shops.unshift(newShop);
+      if (udhar > 0) {
+        state.udharLogs.unshift({
+          id: 'ul-init-' + Date.now(),
+          date: getTodayISO(),
+          time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+          shopId: newShop.id,
+          shopName: newShop.name,
+          type: 'udhar',
+          amount: udhar,
+          note: 'Opening udhar'
+        });
+      }
+
+      saveState();
+      closeModal('modal-add-shop');
+      renderAll();
+      document.getElementById('bill-shop-select').value = newShop.id;
+      onBillShopChange();
+      showToast(`${name} add ho gayi`);
+    }
+
+    function openWasooliModal(shopId) {
+      const shop = state.shops.find(s => s.id === shopId);
+      if (!shop) return;
+      activeWasooliShopId = shopId;
+      document.getElementById('wasooli-shop-title').textContent = `Wasooli — ${shop.name}`;
+      document.getElementById('wasooli-current-balance').textContent = `Baqi udhar: ${formatPKR(shop.udhar)}`;
+      document.getElementById('wasooli-amount-input').value = '';
+      openModal('modal-wasooli');
+    }
+
+    function confirmWasooli() {
+      const shop = state.shops.find(s => s.id === activeWasooliShopId);
+      if (!shop) return;
+      const amt = Math.max(0, Number(document.getElementById('wasooli-amount-input').value) || 0);
+      if (amt <= 0) {
+        showToast('Wasooli ki raqam likhein');
+        return;
+      }
+
+      const today = getTodayISO();
+      ensureDayMeta(today);
+      const collected = Math.min(Number(shop.udhar) || 0, amt);
+      shop.udhar = Math.max(0, (Number(shop.udhar) || 0) - collected);
+
+      state.udharLogs.unshift({
+        id: 'ul-rec-' + Date.now(),
+        date: today,
+        time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+        shopId: shop.id,
+        shopName: shop.name,
+        type: 'recovery',
+        amount: collected || amt,
+        note: 'Udhar wasooli'
+      });
+
+      saveState();
+      closeModal('modal-wasooli');
+      renderAll();
+      showToast(`${formatPKR(collected || amt)} wasool ho gaya`);
+    }
+
+    // Shop Full Maal & Udhar Record Modal
+    function openShopRecordModal(shopId) {
+      const shop = state.shops.find(s => s.id === shopId);
+      if (!shop) return;
+
+      document.getElementById('shop-record-title').textContent = shop.name;
+      document.getElementById('shop-record-sub').textContent = `${shop.area} · Baqi Udhar: ${formatPKR(shop.udhar)}`;
+
+      const shopBills = state.bills.filter(b => b.shopId === shopId);
+      const shopUdharLogs = state.udharLogs.filter(u => u.shopId === shopId);
+
+      let html = `<div class="font-bold text-slate-800">Supplied Items Record</div>`;
+      if (!shopBills.length) {
+        html += `<div class="text-slate-400 py-2">Abhi tak koi maal supply nahi hua.</div>`;
+      } else {
+        html += shopBills.map(b => `
+          <div class="rounded-xl border border-slate-200 p-2.5 space-y-1">
+            <div class="flex justify-between font-semibold text-slate-800">
+              <span>${formatEnglishDate(b.date)} · ${b.time}</span>
+              <span class="font-mono-num">${formatPKR(b.totalAmount)}</span>
+            </div>
+            <div class="text-slate-600">
+              ${b.items.map(i => `${i.name} (${i.qty}x${i.rate})`).join(', ')}
+            </div>
+            ${b.udharAdded > 0 ? `<div class="text-amber-800 font-medium">Udhar hua: ${formatPKR(b.udharAdded)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+
+      html += `<div class="font-bold text-slate-800 pt-2">Udhar & Wasooli Logs</div>`;
+      if (!shopUdharLogs.length) {
+        html += `<div class="text-slate-400 py-1">Koi udhar log nahi hai.</div>`;
+      } else {
+        html += shopUdharLogs.map(u => `
+          <div class="flex justify-between items-center rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2">
+            <div>
+              <span class="font-semibold ${u.type === 'udhar' ? 'text-amber-800' : 'text-emerald-700'}">${u.type === 'udhar' ? 'Udhar Liya' : 'Wasool Hua'}</span>
+              <span class="text-slate-500"> · ${formatEnglishDate(u.date)}</span>
+            </div>
+            <span class="font-mono-num font-bold">${formatPKR(u.amount)}</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('shop-record-body').innerHTML = html;
+      const waBtn = document.getElementById('shop-record-wa-btn');
+      waBtn.onclick = () => sendShopDayItemsWhatsApp(shopId, getTodayISO());
+      openModal('modal-shop-record');
+    }
+
+    function sendShopDayItemsWhatsApp(shopId, dateStr) {
+      const shop = state.shops.find(s => s.id === shopId);
+      if (!shop) return;
+
+      const dayBills = state.bills.filter(b => b.shopId === shopId && b.date === dateStr);
+      const itemMap = {};
+      let dayTotal = 0;
+      let dayCash = 0;
+      let dayUdhar = 0;
+
+      dayBills.forEach(b => {
+        dayTotal += Number(b.totalAmount) || 0;
+        dayCash += Number(b.cashReceived) || 0;
+        dayUdhar += Number(b.udharAdded) || 0;
+        (b.items || []).forEach(it => {
+          if (!itemMap[it.name]) {
+            itemMap[it.name] = { name: it.name, qty: 0, total: 0 };
+          }
+          itemMap[it.name].qty += Number(it.qty) || 0;
+          itemMap[it.name].total += Number(it.total) || 0;
+        });
+      });
+
+      const itemLines = Object.values(itemMap).map(i => `• ${i.name} x ${i.qty} = ${formatPKR(i.total)}`);
+      const msg = [
+        `*${state.profile.agencyName || 'BikeKhata'} — Daily Item Report*`,
+        `Date: *${formatEnglishDate(dateStr)}*`,
+        `Shop: *${shop.name}* (${shop.area})`,
+        `------------------------`,
+        itemLines.length ? itemLines.join('\n') : 'Is din koi item bill record nahi hua.',
+        `------------------------`,
+        `Din Ki Kul Kharidari: *${formatPKR(dayTotal)}*`,
+        `Cash Mila: ${formatPKR(dayCash)}`,
+        `Is Din Ka Udhar: ${formatPKR(dayUdhar)}`,
+        `Kul Baqi Udhar: *${formatPKR(shop.udhar)}*`
+      ].join('\n');
+
+      openWhatsAppWithText(shop.phone, msg);
+    }
+
+    // Day-Wise English History & Two-Level Drill-Down
+    function setHistoryFilter(mode) {
+      historyFilterMode = mode;
+      const allBtn = document.getElementById('history-filter-all');
+      const udharBtn = document.getElementById('history-filter-udhar');
+      if (mode === 'all') {
+        allBtn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#14532D] text-white';
+        udharBtn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700';
+      } else {
+        udharBtn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#14532D] text-white';
+        allBtn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700';
+      }
+      renderHistoryList();
+    }
+
+    function getAllRecordedDates() {
+      const set = new Set([
+        getTodayISO(),
+        ...Object.keys(state.dailyMeta || {}),
+        ...state.bills.map(b => b.date),
+        ...state.udharLogs.map(u => u.date)
+      ]);
+      return Array.from(set).sort((a, b) => b.localeCompare(a));
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('history-days-list');
+      if (!container) return;
+
+      const today = getTodayISO();
+      const yesterday = getYesterdayISO();
+
+      let dates = getAllRecordedDates();
+      if (historyFilterMode === 'udhar') {
+        dates = dates.filter(d => {
+          const s = getDaySummary(d);
+          return s.udharCreated > 0 || s.recoveryCollected > 0 || s.udharLogs.length > 0;
+        });
+      }
+
+      if (!dates.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">Koi record nahi mila.</div>`;
+        return;
+      }
+
+      container.innerHTML = dates.map(dateStr => {
+        const s = getDaySummary(dateStr);
+        const tag = dateStr === today ? 'Today' : (dateStr === yesterday ? 'Yesterday' : '');
+        const shopsCount = new Set(s.bills.map(b => b.shopId)).size;
+
+        return `
+          <div onclick="openDayDetailModal('${dateStr}')" class="bg-white rounded-2xl border border-slate-200 hover:border-[#14532D] p-3.5 cursor-pointer transition space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-sm text-slate-900">${formatEnglishDate(dateStr)}</span>
+                ${tag ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-[#14532D]">${tag}</span>` : ''}
+              </div>
+              <span class="font-mono-num font-bold text-sm text-[#14532D]">${formatPKR(s.totalSale)}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>${shopsCount} shops billed</span>
+              <span>Cash: <strong class="font-mono-num text-slate-800">${formatPKR(s.cashSale + s.recoveryCollected)}</strong></span>
+              <span>Udhar: <strong class="font-mono-num text-amber-800">${formatPKR(s.udharCreated)}</strong></span>
+              <span>KM: <strong class="font-mono-num text-slate-800">${s.kmRun}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDayDetailModal(dateStr) {
+      activeDayDetailDate = dateStr;
+      const s = getDaySummary(dateStr);
+      document.getElementById('day-detail-back-btn').classList.add('hidden');
+      document.getElementById('day-detail-title').textContent = formatEnglishDate(dateStr);
+      document.getElementById('day-detail-sub').textContent = `Sale: ${formatPKR(s.totalSale)} · Udhar: ${formatPKR(s.udharCreated)} · KM: ${s.kmRun}`;
+
+      // Group bills by shop for that day (items stay hidden until shop is tapped)
+      const shopMap = {};
+      s.bills.forEach(b => {
+        if (!shopMap[b.shopId]) {
+          shopMap[b.shopId] = {
+            shopId: b.shopId,
+            shopName: b.shopName,
+            total: 0,
+            cash: 0,
+            udhar: 0,
+            items: []
+          };
+        }
+        shopMap[b.shopId].total += Number(b.totalAmount) || 0;
+        shopMap[b.shopId].cash += Number(b.cashReceived) || 0;
+        shopMap[b.shopId].udhar += Number(b.udharAdded) || 0;
+        (b.items || []).forEach(it => shopMap[b.shopId].items.push(it));
+      });
+
+      activeDayShopsCache = Object.values(shopMap);
+
+      let html = `
+        <div class="grid grid-cols-2 gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-700">
+          <div><span class="text-slate-500">Total Sale:</span> <strong class="font-mono-num text-slate-900">${formatPKR(s.totalSale)}</strong></div>
+          <div><span class="text-slate-500">Cash Sale:</span> <strong class="font-mono-num text-slate-900">${formatPKR(s.cashSale)}</strong></div>
+          <div><span class="text-slate-500">Udhar Liya:</span> <strong class="font-mono-num text-slate-900">${formatPKR(s.udharCreated)}</strong></div>
+          <div><span class="text-slate-500">Kharcha:</span> <strong class="font-mono-num text-slate-900">${formatPKR(s.totalExpenses)}</strong></div>
+        </div>
+        <div class="font-semibold text-slate-800">Is Din Ki Dukanein (Items dekhne ke liye shop tap karein)</div>
+      `;
+
+      if (!activeDayShopsCache.length) {
+        html += `<div class="text-slate-400 py-3 text-center">Is din kisi shop ka bill nahi bana.</div>`;
+      } else {
+        html += activeDayShopsCache.map((sp, idx) => {
+          const totalQty = sp.items.reduce((acc, it) => acc + (Number(it.qty) || 0), 0);
+          return `
+            <div onclick="openDayShopItemsView(${idx})" class="rounded-xl border border-slate-200 hover:border-slate-400 p-3 cursor-pointer flex items-center justify-between gap-2 transition">
+              <div>
+                <div class="font-display font-bold text-xs text-slate-900">${sp.shopName}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${totalQty} items · Bill: ${formatPKR(sp.total)} · Udhar: ${formatPKR(sp.udhar)}</div>
+              </div>
+              <span class="text-xs font-semibold text-slate-700 shrink-0">Items &rarr;</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('day-detail-body').innerHTML = html;
+      openModal('modal-day-detail');
+    }
+
+    function openDayShopItemsView(shopIdx) {
+      const sp = activeDayShopsCache[shopIdx];
+      if (!sp || !activeDayDetailDate) return;
+
+      document.getElementById('day-detail-back-btn').classList.remove('hidden');
+      document.getElementById('day-detail-title').textContent = sp.shopName;
+      document.getElementById('day-detail-sub').textContent = `${formatEnglishDate(activeDayDetailDate)} · Total: ${formatPKR(sp.total)}`;
+
+      // Consolidate duplicate items sold to this shop on that day
+      const groupedItems = {};
+      sp.items.forEach(it => {
+        if (!groupedItems[it.name]) {
+          groupedItems[it.name] = { name: it.name, qty: 0, rate: Number(it.rate) || 0, total: 0 };
+        }
+        groupedItems[it.name].qty += Number(it.qty) || 0;
+        groupedItems[it.name].total += Number(it.total) || 0;
+      });
+      const rows = Object.values(groupedItems);
+
+      const html = `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5 flex items-center justify-between">
+          <div class="text-xs text-slate-600">
+            Cash: <strong class="font-mono-num text-slate-900">${formatPKR(sp.cash)}</strong> · Udhar: <strong class="font-mono-num text-slate-900">${formatPKR(sp.udhar)}</strong>
+          </div>
+          <button type="button" onclick="sendShopDayItemsWhatsApp('${sp.shopId}', '${activeDayDetailDate}')" class="px-2.5 py-1.5 rounded-lg bg-[#14532D] text-white font-semibold text-[11px]">
+            Send WA
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 divide-y divide-slate-100">
+          ${rows.map(it => `
+            <div class="p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-semibold text-xs text-slate-900">${it.name}</div>
+                <div class="text-[11px] text-slate-500 font-mono-num">${it.qty} x ${formatPKR(it.rate)}</div>
+              </div>
+              <div class="font-mono-num font-bold text-xs text-slate-900">${formatPKR(it.total)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('day-detail-body').innerHTML = html;
+    }
+
+    function backToDayShopsList() {
+      if (activeDayDetailDate) {
+        openDayDetailModal(activeDayDetailDate);
+      }
+    }
+
+    // Closing, Jeb Cash, Bike KM, Petrol & Expenses
+    function renderClosingTab() {
+      const today = getTodayISO();
+      const meta = ensureDayMeta(today);
+      const s = getDaySummary(today);
+
+      document.getElementById('closing-opening-badge').textContent = formatPKR(s.openingCash);
+      const jebInp = document.getElementById('closing-jeb-input');
+      if (jebInp && document.activeElement !== jebInp) {
+        jebInp.value = s.openingCash > 0 ? s.openingCash : '';
+      }
+
+      document.getElementById('sum-opening-cash').textContent = formatPKR(s.openingCash);
+      document.getElementById('sum-cash-sale').textContent = `+ ${formatPKR(s.cashSale)}`;
+      document.getElementById('sum-recovery').textContent = `+ ${formatPKR(s.recoveryCollected)}`;
+      document.getElementById('sum-expenses').textContent = `- ${formatPKR(s.totalExpenses)}`;
+      document.getElementById('sum-pocket-cash').textContent = formatPKR(s.pocketCash);
+
+      // Bike KM & Petrol inputs
+      const startInp = document.getElementById('bike-start-km');
+      const endInp = document.getElementById('bike-end-km');
+      const petRsInp = document.getElementById('bike-petrol-rs');
+      const petLitInp = document.getElementById('bike-petrol-liters');
+
+      if (startInp && document.activeElement !== startInp) startInp.value = meta.startKm || '';
+      if (endInp && document.activeElement !== endInp) endInp.value = meta.endKm || '';
+      if (petRsInp && document.activeElement !== petRsInp) petRsInp.value = meta.petrolRs || '';
+      if (petLitInp && document.activeElement !== petLitInp) petLitInp.value = meta.petrolLiters || '';
+
+      document.getElementById('bike-km-run-badge').textContent = `${s.kmRun} KM aaj`;
+      const costPerKm = s.kmRun > 0 ? (s.petrolRs / s.kmRun).toFixed(1) : '0.0';
+      const kmPerL = s.petrolLiters > 0 && s.kmRun > 0 ? (s.kmRun / s.petrolLiters).toFixed(1) : '--';
+      document.getElementById('cost-per-km').textContent = `Rs. ${costPerKm}`;
+      document.getElementById('km-per-liter').textContent = `${kmPerL} KM/L`;
+
+      // Misc expenses
+      document.getElementById('misc-expense-total').textContent = formatPKR(s.miscTotal);
+      const expList = document.getElementById('misc-expense-list');
+      if (!meta.miscExpenses.length) {
+        expList.innerHTML = `<div class="text-[11px] text-slate-400">Aaj koi chota kharcha nahi likha gaya.</div>`;
+      } else {
+        expList.innerHTML = meta.miscExpenses.map(e => `
+          <div class="flex items-center justify-between text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-slate-700">${e.title}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-mono-num font-semibold text-slate-900">${formatPKR(e.amount)}</span>
+              <button type="button" onclick="deleteMiscExpense('${e.id}')" class="text-slate-400 hover:text-slate-700 font-bold">&times;</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function setOpeningCashDirect(val) {
+      const today = getTodayISO();
+      const meta = ensureDayMeta(today);
+      meta.openingCash = Math.max(0, Number(val) || 0);
+      saveState();
+      renderAll();
+      showToast(`Jeb cash set: ${formatPKR(meta.openingCash)}`);
+    }
+
+    function addOpeningCashDelta(delta) {
+      const today = getTodayISO();
+      const meta = ensureDayMeta(today);
+      meta.openingCash = Math.max(0, (Number(meta.openingCash) || 0) + (Number(delta) || 0));
+      saveState();
+      renderAll();
+      showToast(`+${formatPKR(delta)} jeb cash mein add ho gaya`);
+    }
+
+    function saveOpeningCashFromClosing() {
+      const val = Number(document.getElementById('closing-jeb-input')?.value) || 0;
+      setOpeningCashDirect(val);
+    }
+
+    function openJebCashModal() {
+      const s = getDaySummary(getTodayISO());
+      document.getElementById('modal-jeb-input').value = s.openingCash > 0 ? s.openingCash : '';
+      openModal('modal-jeb-cash');
+    }
+
+    function saveOpeningCashFromModal() {
+      const val = Number(document.getElementById('modal-jeb-input')?.value) || 0;
+      setOpeningCashDirect(val);
+      closeModal('modal-jeb-cash');
+    }
+
+    function saveBikeAndPetrol() {
+      const today = getTodayISO();
+      const meta = ensureDayMeta(today);
+      meta.startKm = Math.max(0, Number(document.getElementById('bike-start-km')?.value) || 0);
+      meta.endKm = Math.max(0, Number(document.getElementById('bike-end-km')?.value) || 0);
+      meta.petrolRs = Math.max(0, Number(document.getElementById('bike-petrol-rs')?.value) || 0);
+      meta.petrolLiters = Math.max(0, Number(document.getElementById('bike-petrol-liters')?.value) || 0);
+      saveState();
+      renderHeaderAndStrip();
+      renderClosingTab();
+    }
+
+    function addMiscExpense() {
+      const titleEl = document.getElementById('misc-exp-title');
+      const amtEl = document.getElementById('misc-exp-amount');
+      const title = titleEl.value.trim();
+      const amount = Number(amtEl.value) || 0;
+
+      if (!title || amount <= 0) {
+        showToast('Kharchay ki detail aur raqam likhein');
+        return;
+      }
+
+      const today = getTodayISO();
+      const meta = ensureDayMeta(today);
+      meta.miscExpenses.push({ id: 'exp-' + Date.now(), title, amount });
+      titleEl.value = '';
+      amtEl.value = '';
+      saveState();
+      renderAll();
+      showToast(`${title} (${formatPKR(amount)}) add ho gaya`);
+    }
+
+    function deleteMiscExpense(expId) {
+      const today = getTodayISO();
+      const meta = ensureDayMeta(today);
+      meta.miscExpenses = meta.miscExpenses.filter(e => e.id !== expId);
+      saveState();
+      renderAll();
+    }
+
+    function sendSelfClosingWhatsApp() {
+      const today = getTodayISO();
+      const s = getDaySummary(today);
+      const msg = [
+        `*${state.profile.agencyName || 'BikeKhata'} — Daily Closing Report*`,
+        `Date: *${formatEnglishDate(today)}* (${state.profile.riderName || 'Aamir'})`,
+        `------------------------`,
+        `Total Sale: *${formatPKR(s.totalSale)}*`,
+        `Cash Sale: ${formatPKR(s.cashSale)}`,
+        `Udhar Wasooli: ${formatPKR(s.recoveryCollected)}`,
+        `Is Din Ka Udhar: ${formatPKR(s.udharCreated)}`,
+        `Subah Jeb Cash: ${formatPKR(s.openingCash)}`,
+        `Petrol: ${formatPKR(s.petrolRs)} | Misc: ${formatPKR(s.miscTotal)}`,
+        `Bike Run: *${s.kmRun} KM*`,
+        `------------------------`,
+        `Jeb Mein Total Cash: *${formatPKR(s.pocketCash)}*`,
+        `Market Kul Udhar Baqi: *${formatPKR(getTotalPendingUdhar())}*`
+      ].join('\n');
+
+      openWhatsAppWithText(state.profile.selfPhone, msg);
+    }
+
+    // Profile Modal
+    function openProfileModal() {
+      document.getElementById('profile-rider-name').value = state.profile.riderName || '';
+      document.getElementById('profile-agency-name').value = state.profile.agencyName || '';
+      document.getElementById('profile-wa-phone').value = state.profile.selfPhone || '';
+      openModal('modal-profile');
+    }
+
+    function saveProfileDetails() {
+      state.profile.riderName = document.getElementById('profile-rider-name').value.trim() || 'Aamir';
+      state.profile.agencyName = document.getElementById('profile-agency-name').value.trim() || 'Aamir Distribution';
+      state.profile.selfPhone = document.getElementById('profile-wa-phone').value.trim();
+      saveState();
+      closeModal('modal-profile');
+      renderHeaderAndStrip();
+      showToast('Profile details save ho gayi');
+    }
+
+    function openAboutModal() {
+      openModal('modal-about');
+    }
+
+    // Profit & Loss (Day / Week / Month / Year / Custom Date Picker)
+    function setPnlPeriod(mode) {
+      pnlPeriodMode = mode;
+      const modes = ['day', 'week', 'month', 'year', 'date'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`pnl-mode-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'py-1.5 rounded-lg text-[11px] font-semibold bg-[#14532D] text-white transition';
+        } else {
+          btn.className = 'py-1.5 rounded-lg text-[11px] font-semibold text-slate-600 hover:bg-white/70 transition';
+        }
+      });
+
+      const dateRow = document.getElementById('pnl-date-picker-row');
+      const dateInp = document.getElementById('pnl-custom-date');
+      if (dateRow) {
+        dateRow.classList.toggle('hidden', mode !== 'date');
+      }
+      if (mode === 'date' && dateInp && !dateInp.value) {
+        dateInp.value = getTodayISO();
+      }
+
+      renderPnlTab();
+    }
+
+    function getPnlMatchingDates() {
+      const todayISO = getTodayISO();
+      const allDates = getAllRecordedDates();
+
+      if (pnlPeriodMode === 'day') {
+        return {
+          label: `Day: ${formatEnglishDate(todayISO)}`,
+          dates: [todayISO]
+        };
+      }
+
+      if (pnlPeriodMode === 'date') {
+        const picked = document.getElementById('pnl-custom-date')?.value || todayISO;
+        return {
+          label: `Selected Date: ${formatEnglishDate(picked)}`,
+          dates: [picked]
+        };
+      }
+
+      const [ty, tm, td] = todayISO.split('-').map(Number);
+      const refDate = new Date(ty, tm - 1, td);
+
+      if (pnlPeriodMode === 'week') {
+        const weekAgo = new Date(ty, tm - 1, td - 6);
+        const startISO = formatDateISO(weekAgo);
+        const filtered = allDates.filter(d => d >= startISO && d <= todayISO);
+        return {
+          label: `Last 7 Days (${formatEnglishDate(startISO)} - ${formatEnglishDate(todayISO)})`,
+          dates: filtered.length ? filtered : [todayISO]
+        };
+      }
+
+      if (pnlPeriodMode === 'month') {
+        const monthPrefix = `${ty}-${String(tm).padStart(2, '0')}`;
+        const monthName = refDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+        const filtered = allDates.filter(d => d.startsWith(monthPrefix));
+        return {
+          label: `Month: ${monthName}`,
+          dates: filtered.length ? filtered : [todayISO]
+        };
+      }
+
+      // Year mode
+      const yearPrefix = `${ty}-`;
+      const filtered = allDates.filter(d => d.startsWith(yearPrefix));
+      return {
+        label: `Year: ${ty}`,
+        dates: filtered.length ? filtered : [todayISO]
+      };
+    }
+
+    function renderPnlTab() {
+      const listEl = document.getElementById('pnl-day-breakdown-list');
+      if (!listEl) return;
+
+      const { label, dates } = getPnlMatchingDates();
+      document.getElementById('pnl-range-label').textContent = label;
+      document.getElementById('pnl-days-count').textContent = `${dates.length} ${dates.length === 1 ? 'day' : 'days'}`;
+
+      let totalSale = 0;
+      let cashSale = 0;
+      let udharCreated = 0;
+      let recovery = 0;
+      let petrol = 0;
+      let misc = 0;
+      let totalExpense = 0;
+      let totalKm = 0;
+
+      const summaries = dates.map(d => {
+        const s = getDaySummary(d);
+        totalSale += s.totalSale;
+        cashSale += s.cashSale;
+        udharCreated += s.udharCreated;
+        recovery += s.recoveryCollected;
+        petrol += s.petrolRs;
+        misc += s.miscTotal;
+        totalExpense += s.totalExpenses;
+        totalKm += s.kmRun;
+        return s;
+      });
+
+      const netPnl = totalSale - totalExpense;
+      lastPnlReportCache = {
+        label,
+        totalSale,
+        cashSale,
+        udharCreated,
+        recovery,
+        petrol,
+        misc,
+        totalExpense,
+        totalKm,
+        netPnl,
+        daysCount: dates.length
+      };
+
+      document.getElementById('pnl-net-amount').textContent = formatPKR(netPnl);
+      const badge = document.getElementById('pnl-status-badge');
+      if (netPnl > 0) {
+        badge.textContent = 'Net Profit';
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-[#14532D]';
+      } else if (netPnl < 0) {
+        badge.textContent = 'Net Loss';
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900';
+      } else {
+        badge.textContent = 'Zero / Even';
+        badge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700';
+      }
+
+      document.getElementById('pnl-total-sale').textContent = formatPKR(totalSale);
+      document.getElementById('pnl-cash-sale').textContent = formatPKR(cashSale);
+      document.getElementById('pnl-udhar-created').textContent = formatPKR(udharCreated);
+      document.getElementById('pnl-recovery').textContent = formatPKR(recovery);
+      document.getElementById('pnl-petrol').textContent = formatPKR(petrol);
+      document.getElementById('pnl-misc').textContent = formatPKR(misc);
+      document.getElementById('pnl-total-expense').textContent = formatPKR(totalExpense);
+      document.getElementById('pnl-total-km').textContent = `${totalKm} KM`;
+
+      listEl.innerHTML = summaries.map(s => {
+        const dayNet = s.totalSale - s.totalExpenses;
+        return `
+          <div onclick="openDayDetailModal('${s.date}')" class="rounded-xl border border-slate-200 hover:border-slate-400 p-3 cursor-pointer transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-xs text-slate-900">${formatEnglishDate(s.date)}</span>
+              <span class="font-mono-num font-bold text-xs text-slate-900">Net: ${formatPKR(dayNet)}</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-600">
+              <span>Sale: <strong class="font-mono-num text-slate-800">${formatPKR(s.totalSale)}</strong></span>
+              <span>Wasooli: <strong class="font-mono-num text-slate-800">${formatPKR(s.recoveryCollected)}</strong></span>
+              <span>Kharcha: <strong class="font-mono-num text-slate-800">${formatPKR(s.totalExpenses)}</strong></span>
+              <span>KM: <strong class="font-mono-num text-slate-800">${s.kmRun}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function sendPnlWhatsAppReport() {
+      if (!lastPnlReportCache) renderPnlTab();
+      const r = lastPnlReportCache;
+      if (!r) return;
+
+      const msg = [
+        `*${state.profile.agencyName || 'BikeKhata'} — Profit & Loss Report*`,
+        `Period: *${r.label}*`,
+        `------------------------`,
+        `Total Sale: *${formatPKR(r.totalSale)}*`,
+        `Cash Sale: ${formatPKR(r.cashSale)}`,
+        `Udhar Diya: ${formatPKR(r.udharCreated)}`,
+        `Udhar Wasooli: ${formatPKR(r.recovery)}`,
+        `Petrol: ${formatPKR(r.petrol)} | Misc: ${formatPKR(r.misc)}`,
+        `Total Expense: ${formatPKR(r.totalExpense)}`,
+        `Bike Run: ${r.totalKm} KM`,
+        `------------------------`,
+        `Net P&L: *${formatPKR(r.netPnl)}*`
+      ].join('\n');
+
+      openWhatsAppWithText(state.profile.selfPhone, msg);
+    }
+
+    // Offline JSON Backup Download
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bikekhata-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Offline backup JSON download ho gaya');
+    }
+
+    function renderAll() {
+      ensureDayMeta(getTodayISO());
+      renderHeaderAndStrip();
+      renderShopDropdown();
+      renderCategoryChips();
+      renderSaleItemsGrid();
+      renderShopsList();
+      renderHistoryList();
+      renderClosingTab();
+      renderPnlTab();
+      updateCheckoutSummary();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
